@@ -1,5 +1,8 @@
 # SETTINGS: unsecured loans dataset
 
+INPUT_FILE_PATH = "../data/raw/LoanData_(DS_Home_Task).csv"
+COUNTRY = "EE"
+
 # INITIAL COLUMNS
 
 COLUMN_CASE_ID = "Loan_ID"

@@ -4,9 +4,9 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 # load input file
 
-def input_load(year_start, year_end, column_date, column_year, columns_to_use=None):
+def input_load(input_file_path, country, year_start, year_end, column_date, column_year, columns_to_use=None):
 
-    file_path = "../data/raw/LoanData_(DS_Home_Task).csv"
+    file_path = input_file_path
 
     converters = {
         "LiabilitiesTotal": lambda x: float(x) if str(x).replace('.', '', 1).isdigit() else np.nan,
@@ -21,14 +21,14 @@ def input_load(year_start, year_end, column_date, column_year, columns_to_use=No
         usecols=columns_to_use,
         converters=converters,
         parse_dates=["LoanApplicationStartedDate", 
-                    "LoanDate", 
-                    "FirstPaymentDate",
-                    "DefaultDate"],
+                     "LoanDate", 
+                     "FirstPaymentDate",
+                     "DefaultDate"],
         chunksize=100_000,
         low_memory=False
     ):
         # select country
-        chunk = chunk[chunk["Country"] == "EE"]
+        chunk = chunk[chunk["Country"] == country]
         # create LoanYear
         chunk[column_year] = chunk[column_date].dt.year
         # select years
