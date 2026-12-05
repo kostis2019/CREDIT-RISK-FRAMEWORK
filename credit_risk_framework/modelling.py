@@ -34,7 +34,15 @@ def select_features_gb(y_trai, X_trai, n):
 def apply_pipe_PD(df, pipeline, column_lgd=[], column_ead=[], calculate_el=False, sensitivity_lgd=False):
 
     df = df.copy()
-    df["PD"]    = pipeline.predict_proba(df)[:,1]
+
+    import warnings # ignore warning for unknown categories
+    with warnings.catch_warnings():
+        warnings.filterwarnings(
+            "ignore",
+            message="Found unknown categories in columns.*",
+            category=UserWarning
+        )
+        df["PD"] = pipeline.predict_proba(df)[:, 1] # probability prediction
 
     if calculate_el:
         # calculate expected loss using realised LGD 
@@ -348,12 +356,19 @@ def transform_stochastic_lgd(df, lgd_model, random_state=42):
 
 # function: estimate capital
 
-def estimate_capital(df, method, column_lgd, column_def, column_ead, allocate= False, verbose=False, seed=42):
+def estimate_capital(df, method, column_lgd, column_def, column_ead, lgd_method="fixed", lgd_model=None, allocate= False, verbose=False, n_sims=10000, seed=42):
 
     df = df.copy()
 
-    # calculate EL
-    df["EL"] = df["PD"] * df[column_ead] * df[column_lgd]
+    # calculate EL according to LGD method
+    if   lgd_method == "fixed":
+        df["EL"] = df["PD"] * df[column_ead] * df[column_lgd]
+    elif lgd_method == "stochastic":
+        parameter_pi_zero = lgd_model["model"]["pi_zero"]
+        parameter_alpha   = lgd_model["model"]["alpha"]
+        parameter_beta    = lgd_model["model"]["beta"]
+        expected_lgd = (1 - parameter_pi_zero) * parameter_alpha / (parameter_alpha + parameter_beta)
+        df["EL"] = df["PD"] * df[column_ead] * expected_lgd
 
     if verbose:
         # portfolio total exposure
@@ -378,10 +393,16 @@ def estimate_capital(df, method, column_lgd, column_def, column_ead, allocate= F
 
     if method == "monte-carlo":
         
+        # raise errors
+        if lgd_method == "stochastic" and lgd_model is None:
+            raise ValueError("A fitted LGD model is required for stochastic LGD.")
+        elif lgd_method not in ["fixed", "stochastic"]:
+            raise ValueError(f"LGD method '{lgd_method}' is not supported.")
+
         # Monte-Carlo: initialise
 
         rng = np.random.default_rng(seed=seed)
-        n_simulations = 10000
+        n_simulations = n_sims
 
         sim_dr           = []
         sim_losses       = []
@@ -395,8 +416,14 @@ def estimate_capital(df, method, column_lgd, column_def, column_ead, allocate= F
             sim_defaults = rng.binomial(n=1, p=df["PD"])
             sim_dr.append(sim_defaults.mean())
 
+            # simulate LGD
+            if   lgd_method == "fixed":
+                sim_lossgivendefault = df[column_lgd] # FIXED LGD
+            elif lgd_method == "stochastic":
+                sim_lossgivendefault = transform_stochastic_lgd(df, lgd_model, random_state=seed+i) # STOCHASTIC LGD
+
             # simulate losses
-            loss = (sim_defaults * df[column_ead] * df[column_lgd])
+            loss = (sim_defaults * df[column_ead] * sim_lossgivendefault)
 
             # portfolio loss for simulation i
             loss_total = loss.sum()

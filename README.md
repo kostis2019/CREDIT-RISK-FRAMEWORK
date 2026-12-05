@@ -10,14 +10,14 @@ The framework covers:
 ⚫ PD calibration and recalibration<br>
 ⚫ Stochastic LGD modelling<br>
 ⚫ Expected Loss (EL) analysis<br>
-⚫ Monte Carlo portfolio loss simulation and Economic Capital<br>
+⚫ Monte Carlo portfolio loss simulation<br>
+⚫ Stochastic LGD integration into capital calculations <br>
 ⚫ Inverse portfolio-risk analysis<br>
 ⚫ Credit-policy and PD-threshold analysis<br>
 ⚫ Model diagnostics, explainability and fairness<br>
 ⚫ Input drift monitoring<br>
 ⚫ Automated pdf report creation<br>
 ⚫ Automated testing, regression validation, and CI<br>
-
 
 <p align="center">
   <img src="figures/framework_summary_new.png" width="500">
@@ -35,7 +35,6 @@ For a first look at the framework:
 
 Planned extensions include:
 
-⚪ Stochastic LGD integration into capital workflow (in progress)<br>
 ⚪ Dedicated EAD modelling<br>
 ⚪ Configuration driven execution-retraining<br>
 ⚪ Model health dashboard<br>
