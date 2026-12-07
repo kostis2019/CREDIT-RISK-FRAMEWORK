@@ -1,12 +1,16 @@
-# SETTINGS: mortgages dataset
+# SETTINGS 
 
-# INITIAL COLUMNS
+DATASET_NAME = "mortgages dataset"
+INPUT_FILE_PATH = None
+COUNTRY = "Germany"
+
+# BASIC COLUMNS
 
 COLUMN_CASE_ID = "Loan_ID"
 COLUMN_CLIENT_ID = "Client_ID"
 COLUMN_DATE = "DateOfObservation"
 COLUMN_TARGET = "DefaultFlag"
-COLUMN_TARGET_DATE = "-"
+COLUMN_TARGET_DATE = None
 COLUMN_EAD = "ExposureAmount"
 
 # DERIVED COLUMNS
@@ -16,6 +20,11 @@ COLUMN_YEAR = "Year"
 # DISPLAY LABELS
 
 LABEL_YEAR = "Observation Year"
+
+# MAPPING CLASS (for pre-processing)
+
+from .feature_engineering import SpecialMappingsMortgage
+MAPPING_CLASS = SpecialMappingsMortgage
 
 # FEATURES: STRUCTURAL AND BEHAVIOURAL
 
