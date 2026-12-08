@@ -1,11 +1,13 @@
 # SETTINGS
 
+CREDIT_RISK_FRAMEWORK_PATH = "/Users/konstantinoskazanas/Downloads/DATA SCIENCE/CREDIT-RISK-FRAMEWORK"
 DATASET_NAME = "unsecured loans dataset"
 INPUT_FILE_PATH = "../data/raw/LoanData_(DS_Home_Task).csv"
 COUNTRY = "EE"
 
 # BASIC COLUMNS
 
+COLUMN_NR = None
 COLUMN_CASE_ID = "Loan_ID"
 COLUMN_CLIENT_ID = "Client_ID"
 COLUMN_DATE = "LoanDate"

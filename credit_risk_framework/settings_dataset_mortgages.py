@@ -1,11 +1,13 @@
 # SETTINGS 
 
+CREDIT_RISK_FRAMEWORK_PATH = "/Users/konstantinoskazanas/Downloads/DATA SCIENCE/CREDIT-RISK-FRAMEWORK"
 DATASET_NAME = "mortgages dataset"
 INPUT_FILE_PATH = None
 COUNTRY = "Germany"
 
 # BASIC COLUMNS
 
+COLUMN_NR = "Nr"
 COLUMN_CASE_ID = "Loan_ID"
 COLUMN_CLIENT_ID = "Client_ID"
 COLUMN_DATE = "DateOfObservation"
@@ -26,44 +28,35 @@ LABEL_YEAR = "Observation Year"
 from .feature_engineering import SpecialMappingsMortgage
 MAPPING_CLASS = SpecialMappingsMortgage
 
-# FEATURES: STRUCTURAL AND BEHAVIOURAL
+# FEATURES
 
-FEATURES_STRUCTURAL = [
-    "PropertyValue",
-    "PropertySize",
-    "ExposureLoanToValue",
-    "TotalCustomerLoanToValue",
-    "PropertyType",
-    "ExposureAmount",
-    "RemainingPaymentsRatio",
-    "TimeToMaturity",
-    "MaturityRatio",
-    "InterestRate",
-    "MonthsOnBook",
-    "NumberOfExposures",
-    ]
-
-FEATURES_BEHAVIOURAL = [
-    "DelinquencyFlag",
-    "DelinquencyLast3Mon",
-    "DelinquencyLast12Mon",
-    "30PlusDelinquencyLast3Mon",
-    "30PlusDelinquencyLast12Mon",
-    "60PlusDelinquencyLast3Mon",
-    "60PlusDelinquencyLast12Mon",
-    "0_30DelinquencyLast3Mon",
-    "0_30DelinquencyLast12Mon",
-    "30_60DelinquencyLast3Mon",
-    "30_60DelinquencyLast12Mon",
-    "60_90DelinquencyLast3Mon",
-    "60_90DelinquencyLast12Mon",
-    "DaysInDelinquency",
-    "ExposureDefaultFlagCount",
-    "ClientDefaultFlagCount",
-    ]
-
-EXCLUDE_FEATURES = [
-    COLUMN_DATE,
-    COLUMN_TARGET_DATE,
-    COLUMN_YEAR,
-]
+FEATURES = {
+    "PropertyValue":                         {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "PropertySize":                          {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "ExposureLoanToValue":                   {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "TotalCustomerLoanToValue":              {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "PropertyType":                          {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "ExposureAmount":                        {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "RemainingPaymentsRatio":                {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "TimeToMaturity":                        {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "MaturityRatio":                         {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "InterestRate":                          {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "MonthsOnBook":                          {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "NumberOfExposures":                     {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "structural",  "exclude": None},
+    "DelinquencyFlag":                       {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "DelinquencyLast3Mon":                   {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "DelinquencyLast12Mon":                  {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "30PlusDelinquencyLast3Mon":             {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "30PlusDelinquencyLast12Mon":            {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "60PlusDelinquencyLast3Mon":             {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "60PlusDelinquencyLast12Mon":            {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "0_30DelinquencyLast3Mon":               {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "0_30DelinquencyLast12Mon":              {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "30_60DelinquencyLast3Mon":              {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "30_60DelinquencyLast12Mon":             {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "60_90DelinquencyLast3Mon":              {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "60_90DelinquencyLast12Mon":             {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "DaysInDelinquency":                     {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "ExposureDefaultFlagCount":              {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+    "ClientDefaultFlagCount":                {"type": None, "pd_eligible": True, "lgd_eligible": None, "role": "behavioural", "exclude": None},
+}
