@@ -1,8 +1,12 @@
 # SETTINGS
 
+# INPUT
+
 CREDIT_RISK_FRAMEWORK_PATH = "/Users/konstantinoskazanas/Downloads/DATA SCIENCE/CREDIT-RISK-FRAMEWORK"
 DATASET_NAME = "unsecured loans dataset"
-INPUT_FILE_PATH = "../data/raw/LoanData_(DS_Home_Task).csv"
+INPUT_FILE_FORMAT = "csv"
+INPUT_FILE_PATHS = ["../data/raw/LoanData_(DS_Home_Task).csv"]
+COUNTRY_COLUMN = "Country"
 COUNTRY = "EE"
 
 # BASIC COLUMNS
@@ -22,6 +26,16 @@ COLUMN_YEAR = "Year"
 # DISPLAY LABELS
 
 LABEL_YEAR  = "Loan Origination Year"
+
+# PRODUCT
+
+PRODUCT_COLUMN = None
+PRODUCT = None
+
+# DROP
+
+DROP_EMPTY_COLUMNS = False
+DROP_COLUMNS = []
 
 # MAPPING CLASS (for pre-processing)
 

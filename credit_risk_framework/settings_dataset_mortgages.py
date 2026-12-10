@@ -1,8 +1,12 @@
 # SETTINGS 
 
+# INPUT
+
 CREDIT_RISK_FRAMEWORK_PATH = "/Users/konstantinoskazanas/Downloads/DATA SCIENCE/CREDIT-RISK-FRAMEWORK"
 DATASET_NAME = "mortgages dataset"
-INPUT_FILE_PATH = None
+INPUT_FILE_FORMAT = "excel"
+INPUT_FILE_PATHS = ["../Case Study Dataset/Case Study_dataset 1.xlsx","../Case Study Dataset/Case Study_dataset 2.xlsx"]
+COUNTRY_COLUMN = "CountryOfOrigination"
 COUNTRY = "Germany"
 
 # BASIC COLUMNS
@@ -22,6 +26,16 @@ COLUMN_YEAR = "Year"
 # DISPLAY LABELS
 
 LABEL_YEAR = "Observation Year"
+
+# PRODUCT
+
+PRODUCT_COLUMN = "ProductName"
+PRODUCT = "General mortgages"
+
+# DROP
+
+DROP_EMPTY_COLUMNS = True
+DROP_COLUMNS = ["City", "CountryOfOrigination", "ProductName"]
 
 # MAPPING CLASS (for pre-processing)
 
