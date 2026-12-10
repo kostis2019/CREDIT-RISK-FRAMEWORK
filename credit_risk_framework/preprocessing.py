@@ -4,9 +4,53 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 # load input file
 
-def input_load(input_file_path, country, year_start, year_end, column_date, column_year, columns_to_use=None):
+def input_load(settings, year_start, year_end, columns_to_use=None):
 
-    file_path = input_file_path
+    file_path = settings.INPUT_FILE_PATHS
+
+    if settings.INPUT_FILE_FORMAT == "csv":
+        df = _load_csv(settings, columns_to_use)
+
+    elif settings.INPUT_FILE_FORMAT == "excel":
+        df = _load_excel(settings)
+
+    else:
+        raise ValueError(
+            f"Unsupported input format: {settings.INPUT_FILE_FORMAT}"
+        )
+
+    # Filter country
+    df = df[df[settings.COUNTRY_COLUMN] == settings.COUNTRY]
+
+    # Filter product, if applicable
+    if settings.PRODUCT_COLUMN is not None:
+        df = df[df[settings.PRODUCT_COLUMN] == settings.PRODUCT]
+
+    # Drop empty columns
+    if settings.DROP_EMPTY_COLUMNS:
+        df = df.dropna(axis=1, how="all")
+
+    # Drop selected columns
+    if settings.DROP_COLUMNS:
+        df = df.drop(columns=settings.DROP_COLUMNS)
+
+    # Ensure date column is datetime
+    df[settings.COLUMN_DATE] = pd.to_datetime(df[settings.COLUMN_DATE], errors="raise")
+
+    # Create year column
+    df[settings.COLUMN_YEAR] = df[settings.COLUMN_DATE].dt.year
+
+    # Filter years
+    df = df[(df[settings.COLUMN_YEAR] >= year_start) & (df[settings.COLUMN_YEAR] <= year_end)]
+
+    # Sort columns
+    df = df[sorted(df.columns)]
+
+    return df
+
+# load input file: csv
+
+def _load_csv(settings, columns_to_use=None):
 
     converters = {
         "LiabilitiesTotal": lambda x: float(x) if str(x).replace('.', '', 1).isdigit() else np.nan,
@@ -15,31 +59,47 @@ def input_load(input_file_path, country, year_start, year_end, column_date, colu
 
     chunks = []
 
-    for chunk in pd.read_csv(  # pyright: ignore[reportCallIssue]
-        file_path,
-        sep=";",
-        usecols=columns_to_use,
-        converters=converters,
-        parse_dates=["LoanApplicationStartedDate", 
-                     "LoanDate", 
-                     "FirstPaymentDate",
-                     "DefaultDate"],
-        chunksize=100_000,
-        low_memory=False
-    ):
-        # select country
-        chunk = chunk[chunk["Country"] == country]
-        # create LoanYear
-        chunk[column_year] = chunk[column_date].dt.year
-        # select years
-        chunk = chunk[(chunk[column_year] >= year_start) & (chunk[column_year] <= year_end)]
-        # append
-        chunks.append(chunk)
+    for file_path in settings.INPUT_FILE_PATHS:
 
-    this_dataset = pd.concat(chunks, ignore_index=True)
-    this_dataset = this_dataset[sorted(this_dataset.columns)]
+        for chunk in pd.read_csv(
+            file_path,
+            sep=";",
+            usecols=columns_to_use,
+            converters=converters,
+            parse_dates=[
+                "LoanApplicationStartedDate",
+                "LoanDate",
+                "FirstPaymentDate",
+                "DefaultDate"
+            ],
+            chunksize=100_000,
+            low_memory=False
+        ):
+            chunks.append(chunk)
 
-    return this_dataset
+    if not chunks:
+        raise ValueError("ERROR: No data was loaded from the CSV file(s).")
+
+    df = pd.concat(chunks, ignore_index=True)
+
+    return df
+
+# load input file: excel
+
+def _load_excel(settings):
+
+    datasets = []
+
+    for file_path in settings.INPUT_FILE_PATHS:
+        df = pd.read_excel(file_path)
+        datasets.append(df)
+
+    if not datasets:
+        raise ValueError("ERROR: No data was loaded from the Excel file(s).")
+
+    df = pd.concat(datasets, ignore_index=True)
+
+    return df
 
 # split train/test/oot datasets
 
