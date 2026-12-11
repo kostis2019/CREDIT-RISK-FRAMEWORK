@@ -29,7 +29,8 @@ For a first look at the framework:
 
 1. **[The First Case-Study](notebooks/00_first_case_study.ipynb)** — the initial business problem and the first modelling approach.
 2. **[The PD Pipeline](notebooks/02_PD_pipeline.ipynb)** — the generalized PD modelling workflow.
-3. **[Portfolio Risk Report](slides/reports/Test_Report.pdf)** — portfolio overview, risk, and capital analysis.
+3. **[The Role of the Calibration Window](https://forge.coreweave.com/wandb/kostiskaz-/my-credit-risk-model/reports/The-role-of-the-calibration-window--VmlldzoxNzI5ODQ1Nw?accessToken=toj1husani2utucu0hqjblde02ifflobt3upfar2rlx3s5slz7givai49bxs8ytu)** — W&B Report. 
+4. **[Portfolio Risk Report](slides/reports/Test_Report.pdf)** — portfolio overview, risk, and capital analysis.
 
 ## Future Extensions
 
