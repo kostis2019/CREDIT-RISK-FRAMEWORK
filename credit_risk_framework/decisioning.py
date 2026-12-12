@@ -836,11 +836,20 @@ def explain_model(pipeline, X_raw):
 
         # using the pre-processing of the pipeline to create the X_explain
         # X_explain is the dataset to run shap on !!
-        for name, step in pipeline.named_steps.items():
-            if name == "model":
-                break
-                
-            X_explain = step.transform(X_explain)
+
+        import warnings # ignore warning for unknown categories
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message="Found unknown categories in columns.*",
+                category=UserWarning
+            )
+
+            for name, step in pipeline.named_steps.items():
+                if name == "model":
+                    break
+
+                X_explain = step.transform(X_explain)
 
         # run shap here !!
         import shap

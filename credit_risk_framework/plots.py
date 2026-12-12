@@ -1033,6 +1033,9 @@ def plot_loss_distribution(sim_losses, portfolio_amount, show_plot=True):
         linewidth=0.7
     )
 
+    # set x limit
+    ax.set_xlim(sim_losses.min(), var999)
+
     light = "#d8d6ea"     # light purple
     dark  = "#4b0082"     # dark purple 
 
@@ -1059,7 +1062,7 @@ def plot_loss_distribution(sim_losses, portfolio_amount, show_plot=True):
     ax.text(var999   , ymax*0.98, "VaR99.9", rotation=90, ha="right", va="top", fontsize=10, color="#4b0082")
 
     # shade the capital region
-    ax.axvspan(var95, sim_losses.max(), color="#4b0082", alpha=0.08)
+    ax.axvspan(var95, var999, color="#4b0082", alpha=0.08)
 
     # values x-axis
     from matplotlib.ticker import FuncFormatter
