@@ -38,7 +38,7 @@ The framework covers:
   <strong>Configurable decisioning</strong>
 </p>
 <p align="center">
-  <img src="figures/credit_decisioning.png" width="500">
+  <img src="figures/credit_decisioning.png" width="300">
 </p>
 
 ## Recommended Walkthrough
