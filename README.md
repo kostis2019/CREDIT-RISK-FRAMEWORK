@@ -18,6 +18,7 @@ The framework covers:
 ⚫ Input drift monitoring<br>
 ⚫ Automated pdf report creation<br>
 ⚫ Automated testing, regression validation, and CI<br>
+⚫ Configuration driven decisioning<br>
 
 <p align="center">
   <strong>Framework overview</strong>
