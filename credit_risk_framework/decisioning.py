@@ -1981,6 +1981,40 @@ def show_experiment_comparison(
 
     return fig
 
+# apply credit policy and return the approved portfolio
+
+def apply_policy(
+    df,
+    pd_threshold,
+    ead_threshold,
+    column_pd="PD",
+    column_ead="EAD",
+    partial=None,
+):
+
+    # select approved applicants
+    df_approved = df.loc[
+        (df[column_pd] < pd_threshold) &
+        (df[column_ead] < ead_threshold)
+    ].copy()
+
+    # apply EAD cap to risky segment, if configured
+    if partial is not None:
+
+        pd_min, pd_max, ead_cap = partial
+
+        risky = (
+            (df_approved[column_pd] >= pd_min) &
+            (df_approved[column_pd] < pd_max)
+        )
+
+        df_approved.loc[risky, column_ead] = np.minimum(
+            df_approved.loc[risky, column_ead],
+            ead_cap
+        )
+
+    return df_approved
+
 # policy: create PD x EAD threshold grid
 
 def policy_create_grid(

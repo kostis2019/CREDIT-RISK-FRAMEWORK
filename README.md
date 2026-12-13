@@ -19,9 +19,24 @@ The framework covers:
 ⚫ Automated pdf report creation<br>
 ⚫ Automated testing, regression validation, and CI<br>
 
-<p align="center">
-  <img src="figures/framework_summary_new.png" width="500">
-</p>
+<figure align="center">
+  <img src="figures/framework_summary.png" width="500">
+  <figcaption>
+    Framework overview
+  </figcaption>
+</figure>
+<figure align="center">
+  <img src="figures/stress_testing.png" width="500">
+  <figcaption>
+    Stress testing
+  </figcaption>
+</figure>
+<figure align="center">
+  <img src="figures/credit_decisioning.png" width="500">
+  <figcaption>
+    Configurable decisioning
+  </figcaption>
+</figure>
 
 ## Recommended Walkthrough
 

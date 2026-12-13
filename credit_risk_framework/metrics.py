@@ -327,3 +327,128 @@ def calculate_monte_carlo_metrics(df, sim_dr, sim_losses, sim_losses_indiv, n_si
         print(40*'-')
 
     return val_summary, loss_summary, el_summary
+
+# function: my policy metrics
+
+def calculate_policy_metrics(y_true, pd_pred, pd_threshold, exposure, ead_threshold, partial=None, dataset_name="", verbose=True):
+
+    # -------------------------
+    # Accepted Portfolio
+    # -------------------------
+    accept_all = pd_pred < 1.00
+    accept_pol = ((pd_pred < pd_threshold) & (exposure < ead_threshold))
+
+    # -------------------------
+    # Partial Approval
+    # -------------------------
+    if partial is not None:
+
+        pd_min, pd_max, ead_cap = partial
+        accept_partial = (accept_pol & (pd_pred >= pd_min) & (pd_pred < pd_max))
+        accept_full = accept_pol & ~accept_partial
+
+    else:
+
+        accept_full = accept_pol
+        accept_partial = np.zeros(len(pd_pred), dtype=bool)
+
+    reject = ~accept_pol
+
+    # -------------------------
+    # Approval Rates  
+    # -------------------------
+    accept_all_rate     = accept_all.mean()
+    accept_full_rate    = accept_full.mean()
+    accept_partial_rate = accept_partial.mean()
+    reject_rate         = reject.mean()
+    accept_pol_rate     = accept_full_rate + accept_partial_rate
+    # check
+    assert np.isclose(
+        accept_full_rate + accept_partial_rate + reject_rate,
+        1.0
+    )
+
+    # Mean PD
+    accept_all_mean_pd = pd_pred[accept_all].mean()
+    accept_pol_mean_pd = pd_pred[accept_pol].mean()
+
+    # -------------------------
+    # Approved EAD
+    # -------------------------
+    accept_pol_ead = exposure[accept_pol].copy()
+    if partial is not None:
+
+        accept_partial_pol = accept_partial[accept_pol]
+        accept_pol_ead.loc[accept_partial_pol] = np.minimum(accept_pol_ead.loc[accept_partial_pol], ead_cap)
+
+    # Exposure
+    accept_all_amt = exposure[accept_all].sum()
+    accept_pol_amt = accept_pol_ead.sum()
+
+    # Mean Exposure
+    accept_all_mean_amt = exposure[accept_all].mean()
+    accept_pol_mean_amt = accept_pol_ead.mean()
+
+    # Default Rate
+    accept_all_dr = y_true[accept_all].mean()
+    accept_pol_dr = y_true[accept_pol].mean()
+
+    # -------------------------
+    # Create result table
+    # -------------------------
+    policy_metrics = pd.DataFrame({
+        "All": [
+            accept_all_rate,
+            np.nan,
+            np.nan,
+            np.nan,
+            accept_all_mean_pd,
+            accept_all_amt,
+            accept_all_mean_amt,
+            accept_all_dr,
+        ],
+        "Policy": [
+            accept_pol_rate,
+            accept_full_rate,
+            accept_partial_rate,
+            reject_rate,
+            accept_pol_mean_pd,
+            accept_pol_amt,
+            accept_pol_mean_amt,
+            accept_pol_dr,
+        ]
+    })
+
+    policy_metrics.index = [
+        "Acceptance Rate",
+        "Full Approval Rate",
+        "Partial Approval Rate",
+        "Rejection Rate",
+        "Mean PD",
+        "Exposure",
+        "Mean Exposure",
+        "Default Rate",
+    ]
+
+    # -------------------------
+    # Optional print
+    # -------------------------
+    if verbose:
+        
+        print(f"\n{dataset_name}")
+        print("-" * 62)
+        print(f"{'Metric':<25}{'All':>16}{'Policy':>18}")
+        print("-" * 62)
+
+        print(f"{'Acceptance Rate':<25}{accept_all_rate:>16.2%}{accept_pol_rate:>18.2%}")
+        print(f"{'Full Approval Rate':<25}{'N/A':>16}{accept_full_rate:>18.2%}")
+        print(f"{'Partial Approval Rate':<25}{'N/A':>16}{accept_partial_rate:>18.2%}")
+        print(f"{'Rejection Rate':<25}{'N/A':>16}{reject_rate:>18.2%}")
+        print(f"{'Mean PD':<25}{accept_all_mean_pd:>16.4f}{accept_pol_mean_pd:>18.4f}")
+        print(f"{'Exposure':<25}{accept_all_amt:>16,.0f}{accept_pol_amt:>18,.0f}")
+        print(f"{'Mean Exposure':<25}{accept_all_mean_amt:>16,.0f}{accept_pol_mean_amt:>18,.0f}")
+        print(f"{'Default Rate':<25}{accept_all_dr:>16.2%}{accept_pol_dr:>18.2%}")
+
+        print("-" * 62)
+
+    return policy_metrics

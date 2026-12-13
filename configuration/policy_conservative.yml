@@ -1,0 +1,28 @@
+
+model:
+
+  pd:
+    name: logistic_regression
+    version: "v014"
+    path: models/PIPELINE_PD_v014_LR_cal_shift-test.pkl
+
+  lgd:
+    name: stochastic
+    version: "v014"
+    path: models/PIPELINE_LGD_v014_stochastic.pkl
+
+credit_policy:
+
+  approval_threshold_pd: 0.300
+  approval_threshold_ead: 4500
+
+  risky_segment:
+    pd_min: null
+    pd_max: null
+    ead_cap: null
+
+portfolio_analysis:
+
+  expected_loss: true
+  economic_capital: true
+  capital_method: monte-carlo

@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-from IPython.display import display
+from IPython.display import display, HTML
 
 # utility: clean table format
 
@@ -155,3 +155,73 @@ def preview_pdf(pdf_path):
         pix = page.get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5))
         img = Image.open(io.BytesIO(pix.tobytes("png")))
         display(img)
+
+# utility: display card
+
+def show_card(full_approval_rate=None, 
+              part_approval_rate=None, 
+              rejection_rate=None, 
+              expected_loss=None, 
+              economic_capital=None):
+
+    html = f"""
+    <div style="
+    background: linear-gradient(135deg, #4b0082, #d8d6ea);
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    width: 350px;
+    font-family: Arial;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    ">
+
+    <p style="font-size: 13px; opacity: 0.8; margin-top: 0;">
+        CREDIT DECISIONING
+    </p>
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        text-align: center;
+        gap: 8px;
+        margin: 25px 0;
+    ">
+
+        <div style="flex: 1;">
+            <h1 style="font-size: 30px; margin: 0;">
+                {full_approval_rate:.1%}
+            </h1>
+            <p style="font-size: 12px; opacity: 0.85;">
+                Full Approval
+            </p>
+        </div>
+
+        <div style="flex: 1;">
+            <h1 style="font-size: 30px; margin: 0;">
+                {part_approval_rate:.1%}
+            </h1>
+            <p style="font-size: 12px; opacity: 0.85;">
+                Partial Approval
+            </p>
+        </div>
+
+        <div style="flex: 1;">
+            <h1 style="font-size: 30px; margin: 0;">
+                {rejection_rate:.1%}
+            </h1>
+            <p style="font-size: 12px; opacity: 0.85;">
+                Rejection
+            </p>
+        </div>
+
+    </div>
+
+    <hr style="border-color: rgba(255,255,255,0.5);">
+
+    <p>Expected Loss: <b>€{expected_loss:,.0f}</b></p>
+    <p>Economic Capital: <b>€{economic_capital:,.0f}</b></p>
+
+    </div>
+    """
+
+    display(HTML(html))
